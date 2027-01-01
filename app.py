@@ -29,6 +29,17 @@ PRIORITIES = {
 
 def compare(distance, travellers, budget, max_time, priority):
     """Return every mode for this trip, ranked: options within limits come first."""
+    # Validate the model boundary as well as the Streamlit controls.
+    limits = ((distance, 1, 100), (travellers, 1, 10),
+              (budget, 10, 5000), (max_time, 5, 300))
+    for value, minimum, maximum in limits:
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not minimum <= value <= maximum):
+            raise ValueError("Trip values must be finite numbers within the supported limits.")
+    if not isinstance(travellers, int):
+        raise ValueError("Travellers must be a whole number.")
+    if not isinstance(priority, str) or priority not in PRIORITIES:
+        raise ValueError("Unknown ranking priority.")
     rows = []
     for name, speed, rate, co2, capacity in MODES:
         units = travellers if capacity is None else math.ceil(travellers / capacity)

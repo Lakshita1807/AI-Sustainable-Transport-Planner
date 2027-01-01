@@ -8,6 +8,8 @@ An interactive sustainability prototype that ranks seven transport modes by esti
 
 > **Prototype:** all travel estimates use illustrative assumptions. The app is not a live route planner or an authoritative emissions calculator.
 
+> **Demo status:** run the Streamlit application locally using the instructions below; no public demo URL is currently verified.
+
 ## ✨ What you can do
 
 | Feature | Description |

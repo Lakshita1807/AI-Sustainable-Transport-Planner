@@ -32,7 +32,7 @@ flowchart LR
 
 The rule-based scoring model in `app.py` computes estimates from predefined speed, cost and emission factors, adjusts travel cost and emissions for group size and vehicle capacity, and combines normalized scores using priority-specific weights. Options that fit both the budget and time limits are ranked before options that do not.
 
-This is an interpretable scoring model, **not a trained machine-learning model**.
+This is an interpretable scoring model, *not a trained machine-learning model*.
 
 ## 🚀 Run locally
 
